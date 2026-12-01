@@ -1,0 +1,132 @@
+// Змінні для кольорів, відступів і заокруглення
+@primary-color: #2563eb;
+@primary-dark-color: #1d4ed8;
+@background-color: #f3f4f6;
+@card-color: #ffffff;
+@text-color: #1f2937;
+@text-light-color: #6b7280;
+
+@small-space: 10px;
+@medium-space: 16px;
+@large-space: 24px;
+
+@card-radius: 12px;
+@button-radius: 8px;
+
+// Міксин для оформлення кнопок
+.button-style(@background-color; @text-color) {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: @button-radius;
+  background-color: @background-color;
+  color: @text-color;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: @background-color;
+  color: @text-color;
+}
+
+.page-header {
+  text-align: center;
+  padding: @large-space;
+
+  .page-title {
+    margin: 0 0 @small-space;
+    font-size: 32px;
+  }
+
+  .page-description {
+    margin: 0;
+    color: @text-light-color;
+  }
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: @medium-space;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: @large-space;
+}
+
+.product-card {
+  background-color: @card-color;
+  border-radius: @card-radius;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  // Ефект при наведенні на картку
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 200px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .product-info {
+    padding: @medium-space;
+
+    .product-title {
+      margin: 0 0 @small-space;
+      font-size: 20px;
+    }
+
+    .product-text {
+      margin: 0 0 @small-space;
+      color: @text-light-color;
+      line-height: 1.4;
+    }
+
+    .product-price {
+      margin: 0 0 @medium-space;
+      font-size: 20px;
+      font-weight: bold;
+      color: @primary-color;
+    }
+
+    .buy-button {
+      .button-style(@primary-color; #ffffff);
+
+      &:hover {
+        background-color: @primary-dark-color;
+      }
+    }
+  }
+}
+
+// На планшетах — дві колонки
+@media (max-width: 900px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// На мобільних пристроях — одна колонка
+@media (max-width: 600px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+}
